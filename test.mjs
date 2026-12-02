@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {classify,questions,schools} from './model.mjs';import {readFileSync} from 'node:fs';
+test('unknown answers never manufacture a school',()=>{for(const r of classify(Array(12).fill('unknown'))){assert.equal(r.score,0);assert.equal(r.known,0)}});
+test('overlapping schools are retained independently',()=>{const a=Array(12).fill('unknown');a[0]=a[1]=a[4]=a[5]='yes';const r=classify(a);assert.deepEqual(r.filter(x=>x.score===2).map(x=>x.id),['liberal','socialist']);assert.equal(r.find(x=>x.id==='radical').score,0)});
+test('partial evidence, negative evidence and missing evidence differ',()=>{const a=Array(12).fill('unknown');a[0]='partial';a[1]='no';const r=classify(a).find(x=>x.id==='liberal');assert.equal(r.score,.5);assert.equal(r.known,2);assert.deepEqual(r.evidence,[{index:0,partial:true}])});
+test('trans axis cannot affect classification',()=>{const a=Array(12).fill('yes');assert.deepEqual(classify(a),classify(a.concat('exclusive')));assert.equal(classify(a).filter(x=>x.score===2).length,6)});
+test('each perspective has two traceable questions',()=>{assert.equal(questions.length,12);for(const [id] of schools)assert.equal(questions.filter(q=>q[0]===id).length,2)});
+test('index has Japanese language and noindex',()=>{const h=readFileSync(new URL('./index.html',import.meta.url),'utf8');assert.match(h,/lang="ja"/);assert.match(h,/noindex,nofollow,noarchive/)});
