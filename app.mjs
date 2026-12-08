@@ -1,4 +1,4 @@
-import {lenses,bookQuestions,selfQuestions,bookChoices,selfChoices,topics,topicChoices,classify,suggestions,sources} from './model.mjs';
+import {lenses,bookQuestions,selfQuestions,bookChoices,selfChoices,topics,topicChoices,classify,suggestions,sources} from './model.mjs?v=20261208a';
 const app=document.querySelector('#app'),$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let mode='book',step=0,book='',scope='partial',reading='';const states={book:{answers:[],notes:[],topics:{},topicNotes:{}},self:{answers:[],notes:[],topics:{},topicNotes:{}}};
