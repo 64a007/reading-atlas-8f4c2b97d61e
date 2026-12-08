@@ -40,6 +40,8 @@ export const claimBank=[
  ['nature','女性への支配と自然・環境への支配には結びつきがあり、人間が自然を支配する考え方も変えるべきだ。','環境への関心だけでなく、自然の支配とジェンダーの支配を結びつける理論を問います。',{eco:3}],
  ['ecology','資源の収奪や環境破壊が生む負担を、ジェンダー・植民地主義・暮らしを支える労働との関係から変える必要がある。','環境と社会の支配構造を結びつける主張です。女性と自然が本質的に同じだとは前提にしません。',{eco:3,decolonial:1,socialist:1}],
  ['embodied','性別に関わる身体や生殖の違いが経験や不平等に与える影響を、理論の重要な出発点として扱いたい。','身体的な差の重視と、社会的な意味づけの重視は両立します。この回答からトランスの権利や、生物学的な性格の固定を推定しません。',{radical:2,cultural:1,disability:1}],
+ ['leadership','女性が昇進・交渉・リーダーシップに積極的に参加し、意思決定の場で力を持つことを、変革の重要な手段とする。','職場での参加と指導的地位へのアクセスを重視する主張です。個人の努力だけで構造的な障壁が解消するとまでは意味しません。',{leanin:3,liberal:1}],
+ ['career','既存の職場でのキャリア形成や交渉力、相互支援のネットワークを高め、女性が望む仕事や役割を実現できるようにしたい。','リーンイン型の実践との近さを問います。リベラル・フェミニズム全体や新自由主義全体と同一には扱いません。',{leanin:3,liberal:1}],
  ['transrights','トランス女性の尊厳を守る理由として、誰もが対等な権利を持ち、生き方を自己決定できることを重視する。','平等な権利という理由を聞きます。尊厳を重視する人すべてを一つの学派にまとめません。',{liberal:2,trans:1}],
  ['norms','性的マイノリティの解放には、既存の「普通」の枠に入れることだけでなく、その枠自体を変えることが重要だ。','性の規範や区分をどのように扱うかを考える質問です。',{queer:3}],
  ['transliberation','トランスの人々への抑圧と女性への性差別を、ジェンダーからの解放という課題の中で結びつけて考えたい。','単に同じ話題を扱うのでなく、解放の課題を結びつける考え方です。',{trans:3,intersectional:1,radical:1}],
@@ -49,7 +51,8 @@ export const claimBank=[
  ['domestic','家事やケアの負担の偏りは、個々の家庭の交渉だけでなく、資本主義が生活を支える労働に依存する仕組みとして変えたい。','個人の選択より、労働や経済の構造を変える理由を重視する主張です。',{marxist:3,care:1}],
  ['ability','人の価値を自立や生産性で測る前提を、障害とジェンダーの経験を通して問い直したい。','障害への配慮の有無だけでなく、社会が評価の基準にするものを問います。',{disability:3,intersectional:1}]
 ];
-export const bookQuestions=claimBank.slice(0,20).map(([id,claim,hint,weights])=>({id,text:`この本は、次のように主張していますか？「${claim}」`,claim,hint,weights}));
+lenses.push({id:'leanin',name:'リーンイン型フェミニズム',description:'職場での参加・交渉・リーダーシップや相互支援を通じ、女性が意思決定の場や望むキャリアにアクセスすることを重視する実践的な潮流です。リベラル全体や新自由主義と同一ではありません。',near:'liberal',contrast:'socialist',bridge:'個人の選択と公正な機会を保障する立場との接点を検討できます。',difference:'既存の職場でのキャリア形成を重視する方法と、経済・家族・労働の構造を変える方法を比べられます。'});
+export const bookQuestions=claimBank.slice(0,22).map(([id,claim,hint,weights])=>({id,text:`この本は、次のように主張していますか？「${claim}」`,claim,hint,weights}));
 export const selfQuestions=claimBank.map(([id,text,hint,weights])=>({id,text,hint,weights}));
 export const bookChoices=[['yes','中心的な主張として読める'],['partial','一部にその主張がある'],['no','読んだ範囲では、その主張とは異なる'],['absent','読んだ範囲に言及がない'],['unknown','わからない・まだ読んでいない']];
 export const selfChoices=[['yes','そう考える'],['partial','どちらかといえばそう考える'],['no','そうは考えない'],['unknown','まだ考え中・わからない']];
@@ -79,6 +82,7 @@ export const schoolInfo={
  disability:{name:'障害フェミニズム',summary:'障害とジェンダーの経験から、標準的な身体、自立、生産性を前提とする制度や価値観を問い直す研究・運動の潮流です。',keywords:['障害フェミニズム','フェミニスト障害学','障害 ジェンダー']}
 };
 for(const id of ['socialist','cultural','poststructural','eco']){const l=lenses.find(x=>x.id===id);schoolInfo[id]={name:l.name,summary:l.description,keywords:({socialist:['社会主義フェミニズム','資本主義 家父長制','再生産労働'],cultural:['カルチュラル・フェミニズム','女性文化 フェミニズム','差異のフェミニズム'],poststructural:['ポスト構造主義フェミニズム','言説 権力 ジェンダー','女性 カテゴリー 脱構築'],eco:['エコフェミニズム','環境 ジェンダー','自然 支配 フェミニズム']})[id]}}
+schoolInfo.leanin={name:'リーンイン型フェミニズム',summary:lenses.find(l=>l.id==='leanin').description,keywords:['リーン・イン','女性 リーダーシップ','キャリア ジェンダー']};
 // These pairs describe emphases, not mutually exclusive ends of a personality scale.
 export const dimensions=[
  {name:'問題の出発点',sides:[['個人の権利・選択',['rights','reform','sexrights','transrights']],['社会構造・権力',['capital','patriarchy','interlocking','dualstructure']]]},
@@ -90,3 +94,4 @@ export const dimensions=[
 export function dimensionScores(answers,mode='book'){const qs=mode==='self'?selfQuestions:bookQuestions;return dimensions.map(d=>({...d,sides:d.sides.map(([name,ids])=>{const indices=qs.flatMap((q,i)=>ids.includes(q.id)?[i]:[]);return {name,known:indices.filter(i=>answers[i]&&answers[i]!=='unknown').length,total:indices.length,ratio:indices.length?indices.reduce((n,i)=>n+(answers[i]==='yes'?1:answers[i]==='partial'?.5:0),0)/indices.length:0}})}))}
 export const sources=[['Feminist Political Philosophy','https://plato.stanford.edu/entries/feminism-political/'],['Feminist Ethics（ケアを含む）','https://plato.stanford.edu/entries/feminism-ethics/'],['Class and Work','https://plato.stanford.edu/entries/feminism-class/'],['Trans Philosophy','https://plato.stanford.edu/entries/trans/'],['Feminist Perspectives on Trans Issues','https://plato.stanford.edu/entries/feminism-trans/'],['Feminist Perspectives on Disability','https://plato.stanford.edu/entries/feminism-disability/']];
 sources.push(['Liberal Feminism','https://plato.stanford.edu/entries/feminism-liberal/'],['Feminist Perspectives on Sex Markets','https://plato.stanford.edu/entries/feminist-sex-markets/'],['Feminist Environmental Philosophy','https://plato.stanford.edu/entries/feminism-environmental/']);
+sources.push(['Lean In（公式）','https://leanin.org/about/'],['The Rise of Neoliberal Feminism（研究）','https://academic.oup.com/book/12386'],['Analytic Feminism','https://plato.stanford.edu/entries/femapproach-analytic/'],['Simone de Beauvoir','https://plato.stanford.edu/entries/beauvoir/']);
